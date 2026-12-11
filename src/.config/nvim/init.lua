@@ -3,19 +3,18 @@ if vim.g.vscode then
 end
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
     "--filter=blob:none",
     "--single-branch",
     "https://github.com/folke/lazy.nvim.git",
-    "--branch=stable", -- latest stable release
+    "--branch=stable",
     "--depth=10",
     lazypath,
   })
-  print("Succesfully downloaded lazy.nvim.")
-  require("utils").echo({ { "Succesfully downloaded lazy.nvim.", "healthSuccess" } })
+  require("utils").echo({ { "Successfully downloaded lazy.nvim.", "healthSuccess" } })
 end
 vim.opt.rtp:prepend(lazypath)
 

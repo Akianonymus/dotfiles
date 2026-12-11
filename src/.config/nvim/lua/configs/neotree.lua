@@ -105,9 +105,8 @@ local config = {
   },
 }
 return function()
-  -- Unless you are still migrating, remove the deprecated commands from v1.x
-  vim.g.neo_tree_remove_legacy_commands = 1
-
   require("neo-tree").setup(config)
-  require("lsp-file-operations").setup()
+  pcall(function()
+    require("lsp-file-operations").setup()
+  end)
 end

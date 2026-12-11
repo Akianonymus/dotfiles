@@ -95,12 +95,10 @@ function M.typescript_format_import()
     arguments = { vim.api.nvim_buf_get_name(0) },
   }
 
-  -- Check if any attached LSP client supports workspace/executeCommand
   local clients = vim.lsp.get_clients({ bufnr = 0 })
-  
   for _, client in pairs(clients) do
     if client:supports_method("workspace/executeCommand") then
-      client:request('workspace/executeCommand', params)
+      client:request("workspace/executeCommand", params, function() end, 0)
       return
     end
   end
@@ -142,7 +140,7 @@ function M.sudo_write(filepath, tmpfile)
   -- Both `bs=1M` and `bs=1m` are non-POSIX
   local cmd = string.format("dd if=%s of=%s bs=1048576", vim.fn.shellescape(tmpfile), vim.fn.shellescape(filepath))
   -- no need to check error as this fails the entire function
-  vim.api.nvim_exec(string.format("write! %s", tmpfile), true)
+  vim.api.nvim_exec2(string.format("write! %s", tmpfile), { output = true })
   if M.sudo_exec(cmd) then
     M.echo({ { string.format('\r\n"%s" written', filepath), "Directory" } })
     vim.cmd("e!")

@@ -104,32 +104,16 @@ servers.clangd = {
 
 -- lua
 servers.lua_ls = {
-  config = function()
-    local lua_lsp = {
-      flags = { debounce_text_changes = 300 },
-      settings = {
-        Lua = {
-          diagnostics = { globals = { "vim" } },
-          runtime = { version = "LuaJIT" },
-          workspace = { maxPreload = 10000, preloadFileSize = 5000 },
-          telemetry = { enable = false },
-        },
+  config = {
+    settings = {
+      Lua = {
+        diagnostics = { globals = { "vim" } },
+        runtime = { version = "LuaJIT" },
+        workspace = { checkThirdParty = false },
+        telemetry = { enable = false },
       },
-    }
-
-    local neovim_config_dir = vim.fn.resolve(vim.fn.stdpath("config"))
-    local neovim_local_dir = vim.fn.resolve(vim.fn.stdpath("data"))
-    local cwd = vim.fn.getcwd()
-    -- is this file in the config directory?
-    -- if neovim_parent_dir == cwd then
-    if string.match(cwd, neovim_config_dir) or string.match(cwd, neovim_local_dir) then
-      local ok, _ = pcall(require, "neodev")
-      if ok then
-        lua_lsp.settings.Lua["completion"] = { callSnippet = "Replace" }
-      end
-    end
-    return lua_lsp
-  end,
+    },
+  },
   disable_format = true,
 }
 

@@ -49,10 +49,8 @@ return function()
   config.defaults.mappings = { n = { ["q"] = require("telescope.actions").close } }
   require("telescope").setup(config)
 
-  local extension_list = { "fzf", "notify", "persisted", "neoclip" }
+  local extension_list = { "fzf" }
   for _, ext in ipairs(extension_list) do
-    pcall(function()
-      require("telescope.nvim").load_extension(ext)
-    end)
+    pcall(require("telescope").load_extension, ext)
   end
 end

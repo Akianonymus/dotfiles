@@ -1,7 +1,13 @@
-local extendedClientCapabilities = require("jdtls").extendedClientCapabilities
-extendedClientCapabilities.resolveAdditionalTextEditsSupport = true
+local ok_jdtls, jdtls = pcall(require, "jdtls")
+if not ok_jdtls then
+  return
+end
 
-local capabilities = require("cmp_nvim_lsp").default_capabilities(vim.lsp.protocol.make_client_capabilities())
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+local ok_blink, blink = pcall(require, "blink.cmp")
+if ok_blink and blink.get_lsp_capabilities then
+  capabilities = blink.get_lsp_capabilities(capabilities)
+end
 
 local config = {
   cmd = { "jdtls" },
@@ -27,16 +33,9 @@ local config = {
       },
     },
   },
-  single_file_support = true,
-  -- init_options = {
-  --   extendedClientCapabilities = extendedClientCapabilities,
-  -- },
-  on_attach = function(client, buffer)
-    require("mappings").lspconfig(client, buffer)
-  end,
   capabilities = capabilities,
   root_dir = vim.fs.root(0, { ".git", "mvnw", "gradlew" }),
   flags = { debounce_text_changes = 200, allow_incremental_sync = true },
 }
 
-require("jdtls").start_or_attach(config)
+jdtls.start_or_attach(config)

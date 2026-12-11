@@ -3,21 +3,21 @@ return {
     "neovim/nvim-lspconfig",
     event = "VeryLazy",
     dependencies = {
-      { "folke/neoconf.nvim", cmd = "Neoconf", config = true },
-      "williamboman/mason.nvim",
+      { "folke/neoconf.nvim", cmd = "Neoconf", opts = {} },
+      "mason-org/mason.nvim",
     },
     config = function()
       require("configs.lspconfig")
     end,
   },
   {
-    "williamboman/mason.nvim",
-    dependencies = { "williamboman/mason-lspconfig.nvim" },
+    "mason-org/mason.nvim",
+    dependencies = { "mason-org/mason-lspconfig.nvim" },
     cmd = "Mason",
     opts = {},
   },
   {
-    "glepnir/lspsaga.nvim",
+    "nvimdev/lspsaga.nvim",
     cmd = "Lspsaga",
     dependencies = { "neovim/nvim-lspconfig" },
     config = require("configs.lspsaga"),
@@ -26,9 +26,10 @@ return {
     "folke/trouble.nvim",
     cmd = "Trouble",
     dependencies = { "nvim-tree/nvim-web-devicons" },
-    config = function()
-      require("trouble").setup({ auto_close = true, use_diagnostic_signs = true, padding = false })
-    end,
+    opts = {
+      auto_close = true,
+      focus = true,
+    },
   },
   {
     "antosha417/nvim-lsp-file-operations",

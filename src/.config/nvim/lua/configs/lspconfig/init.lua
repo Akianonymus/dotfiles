@@ -42,7 +42,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
     local filename = vim.fn.expand("%:t")
     if filename:match("%.env") then
-      client.stop()
+      client:stop()
       return
     end
 

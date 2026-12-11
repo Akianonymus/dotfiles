@@ -134,9 +134,7 @@ function M.aki()
   )
 
   -- highlights under cursor
-  if vim.fn.has("nvim-0.9.0") == 1 then
-    map("n", "<leader>ui", vim.show_pos, { desc = "Inspect Pos" })
-  end
+  map("n", "<leader>ui", vim.show_pos, { desc = "Inspect Pos" })
 
   -- --convert px to rem, base 13
   -- map("n", "m", [[<cmd>s#\v(\d+\.?\d*)px#\=printf("%g",(str2float(submatch(1))/16))."rem"#g<cr>]])
@@ -220,16 +218,16 @@ end
 function M.grug_far_inline()
   map("n", "<localleader>i", function()
     require("grug-far").get_instance():toggle_flags({ "--ignore-case" })
-  end, { buffer = true })
+  end, { buf = true })
   map("n", "<localleader>h", function()
     require("grug-far").get_instance():toggle_flags({ "--hidden" })
-  end, { buffer = true })
+  end, { buf = true })
   map("n", "<localleader>w", function()
     require("grug-far").get_instance():toggle_flags({ "--fixed-strings" })
-  end, { buffer = true })
+  end, { buf = true })
   map("n", "<C-i>", function()
     vim.api.nvim_win_set_cursor(vim.fn.bufwinid(0), { 2, 0 })
-  end, { buffer = true })
+  end, { buf = true })
 end
 
 M.lazy = function()
@@ -267,7 +265,7 @@ function M.lspconfig(client, bufnr)
   local m = M.lspkeymaps
 
   local buf_k = function(mo, k, c)
-    map(mo, k, c, { buffer = bufnr })
+    map(mo, k, c, { buf = bufnr })
   end
 
   -- See `:help vim.lsp.*` for documentation on any of the below functions
@@ -362,6 +360,10 @@ M.noice = {
 	{ "<c-f>", function() if not require("noice.lsp").scroll(4) then return "<c-f>" end end, silent = true, expr = true, desc = "Scroll forward", mode = { "i", "n", "s" } },
 	{ "<c-b>", function() if not require("noice.lsp").scroll( -4) then return "<c-b>" end end, silent = true, expr = true, desc = "Scroll backward", mode = { "i", "n", "s" } },
 }
+
+function M.telescope()
+  -- Telescope is available as a secondary picker; fzf-lua is the primary one.
+end
 
 function M.toggleterm()
   map({ "n", "i", "t" }, "<a-t>", function()

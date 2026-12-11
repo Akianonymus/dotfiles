@@ -1,6 +1,8 @@
 return {
   {
     "numToStr/Comment.nvim",
+    event = "VeryLazy",
+    opts = {},
     init = require("mappings").comment,
   },
   {
@@ -154,7 +156,7 @@ return {
       local function map(key, dir, buffer)
         vim.keymap.set("n", key, function()
           require("illuminate")["goto_" .. dir .. "_reference"](true)
-        end, { desc = dir:sub(1, 1):upper() .. dir:sub(2) .. " Reference", buffer = buffer })
+        end, { desc = dir:sub(1, 1):upper() .. dir:sub(2) .. " Reference", buf = buffer })
       end
 
       map("]]", "next")

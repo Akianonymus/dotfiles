@@ -10,14 +10,19 @@ function M.aki()
 		pattern = { "qf", "help", "man", "notify", "lspinfo", "startuptime", "noice" },
     callback = function(event)
       vim.bo[event.buf].buflisted = false
-      vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = event.buf, silent = true })
+      vim.keymap.set("n", "q", "<cmd>close<cr>", { buf = event.buf, silent = true })
     end,
   })
 
   autocmd("FileType", {
     pattern = { "*" },
-    callback = function()
-      pcall(vim.treesitter.start)
+    callback = function(args)
+      pcall(vim.treesitter.start, args.buf)
+      -- Enable treesitter-based indentation when a parser is available
+      local ok, _ = pcall(vim.treesitter.get_parser, args.buf)
+      if ok then
+        vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      end
     end,
   })
 
@@ -38,7 +43,7 @@ function M.aki()
   })
 
   -- Highlight on yank
-  autocmd("TextYankPost", { callback = vim.hl.on_yank })
+  autocmd("TextYankPost", { callback = vim.hl.hl_op })
 
   -- https://vim.fandom.com/wiki/Avoid_scrolling_when_switch_buffers
   local function is_float(winnr)
@@ -111,7 +116,7 @@ function M.nvim_go()
   autocmd("FileType", {
     pattern = "go",
     callback = function()
-      vim.keymap.set("", "<leader>fm", "<cmd>GoFormat<cr>", { silent = true, buffer = 0 })
+      vim.keymap.set("", "<leader>fm", "<cmd>GoFormat<cr>", { silent = true, buf = 0 })
     end,
   })
 end

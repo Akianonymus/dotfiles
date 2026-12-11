@@ -1,6 +1,8 @@
 local mappings = require("mappings")
 return {
-  { "folke/lazy.nvim", version = "*" },
+  -- branch is required for lockfile generation: the bootstrap clone uses
+  -- --single-branch, so lazy.nvim has no origin/HEAD and lock.update() asserts
+  { "folke/lazy.nvim", version = "*", branch = "main" },
   {
     "nmac427/guess-indent.nvim",
     event = "VeryLazy",
